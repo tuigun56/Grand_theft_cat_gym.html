@@ -1,0 +1,1822 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>КОТО-КАЧАЛКА 2.0: GROVE STREET GYM</title>
+  <style>
+    /* ==================== ЦВЕТОВЫЕ ТЕМЫ И ТОКЕНЫ ОФОРМЛЕНИЯ ==================== */
+    :root {
+      --bg-main: #121417;
+      --bg-panel: #1a1d22;
+      --bg-card: #22262d;
+      --bg-elevated: #2a2f38;
+      --text-main: #eef1f5;
+      --text-muted: #98a2b3;
+      --accent: #38bdf8;
+      --accent-secondary: #22c55e;
+      --accent-danger: #ef4444;
+      --accent-gold: #f59e0b;
+      --border: rgba(255, 255, 255, 0.09);
+      --glow: rgba(56, 189, 248, 0.22);
+      --stage-top: #171a20;
+      --stage-bottom: #0d0f12;
+      --btn-ink: #0b0e14;
+    }
+
+    body[data-theme="white"] {
+      --bg-main: #f3f5f8;
+      --bg-panel: #ffffff;
+      --bg-card: #eef1f6;
+      --bg-elevated: #e4e8f0;
+      --text-main: #12151c;
+      --text-muted: #556070;
+      --accent: #0284c7;
+      --accent-secondary: #16a34a;
+      --accent-danger: #dc2626;
+      --accent-gold: #d97706;
+      --border: rgba(18, 21, 28, 0.12);
+      --glow: rgba(2, 132, 199, 0.16);
+      --stage-top: #e7ecf3;
+      --stage-bottom: #dce3ec;
+      --btn-ink: #ffffff;
+    }
+
+    body[data-theme="black"] {
+      --bg-main: #060608;
+      --bg-panel: #0e1013;
+      --bg-card: #15181d;
+      --bg-elevated: #1d2128;
+      --text-main: #f5f7fa;
+      --text-muted: #8b94a5;
+      --accent: #e2e8f0;
+      --accent-secondary: #4ade80;
+      --accent-danger: #f87171;
+      --accent-gold: #fbbf24;
+      --border: rgba(255, 255, 255, 0.11);
+      --glow: rgba(226, 232, 240, 0.18);
+      --stage-top: #0b0d10;
+      --stage-bottom: #040506;
+      --btn-ink: #090b0f;
+    }
+
+    body[data-theme="gta3"] {
+      --bg-main: #121116;
+      --bg-panel: #1b1922;
+      --bg-card: #252230;
+      --bg-elevated: #312d40;
+      --text-main: #f3efe6;
+      --text-muted: #a79fb8;
+      --accent: #f59e0b;
+      --accent-secondary: #ef4444;
+      --accent-danger: #dc2626;
+      --accent-gold: #fbbf24;
+      --border: rgba(245, 158, 11, 0.22);
+      --glow: rgba(245, 158, 11, 0.25);
+      --stage-top: #1d1824;
+      --stage-bottom: #0d0c10;
+      --btn-ink: #141008;
+    }
+
+    body[data-theme="gta4"] {
+      --bg-main: #14171a;
+      --bg-panel: #1c2024;
+      --bg-card: #24292e;
+      --bg-elevated: #2e343b;
+      --text-main: #e6eaee;
+      --text-muted: #8d96a0;
+      --accent: #94a3b8;
+      --accent-secondary: #38bdf8;
+      --accent-danger: #ef4444;
+      --accent-gold: #eab308;
+      --border: rgba(148, 163, 184, 0.18);
+      --glow: rgba(148, 163, 184, 0.2);
+      --stage-top: #1b1f24;
+      --stage-bottom: #0f1114;
+      --btn-ink: #0f1318;
+    }
+
+    body[data-theme="gta5"] {
+      --bg-main: #0f1715;
+      --bg-panel: #15211e;
+      --bg-card: #1d2d29;
+      --bg-elevated: #253934;
+      --text-main: #effaf6;
+      --text-muted: #93b5ab;
+      --accent: #22c55e;
+      --accent-secondary: #38bdf8;
+      --accent-danger: #f43f5e;
+      --accent-gold: #eab308;
+      --border: rgba(34, 197, 94, 0.22);
+      --glow: rgba(34, 197, 94, 0.24);
+      --stage-top: #152621;
+      --stage-bottom: #0a100e;
+      --btn-ink: #07140c;
+    }
+
+    body[data-theme="sa"] {
+      --bg-main: #131914;
+      --bg-panel: #19231b;
+      --bg-card: #212f24;
+      --bg-elevated: #2b3c2f;
+      --text-main: #eef7ef;
+      --text-muted: #9ab39e;
+      --accent: #22c55e;
+      --accent-secondary: #eab308;
+      --accent-danger: #ef4444;
+      --accent-gold: #facc15;
+      --border: rgba(34, 197, 94, 0.25);
+      --glow: rgba(34, 197, 94, 0.26);
+      --stage-top: #19261b;
+      --stage-bottom: #0c110d;
+      --btn-ink: #07140c;
+    }
+
+    body[data-theme="vc"] {
+      --bg-main: #181024;
+      --bg-panel: #231636;
+      --bg-card: #2f1d48;
+      --bg-elevated: #3c255c;
+      --text-main: #fdf4ff;
+      --text-muted: #c4a7e7;
+      --accent: #f472b6;
+      --accent-secondary: #22d3ee;
+      --accent-danger: #fb7185;
+      --accent-gold: #facc15;
+      --border: rgba(244, 114, 182, 0.28);
+      --glow: rgba(244, 114, 182, 0.28);
+      --stage-top: #26143d;
+      --stage-bottom: #11091b;
+      --btn-ink: #1d0919;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    button,
+    .ex-pill,
+    .tab-btn,
+    .theme-chip,
+    .toggle-pill {
+      touch-action: manipulation;
+    }
+
+    body {
+      margin: 0;
+      padding: 10px;
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      min-height: 100dvh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      overflow-x: hidden;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 540px;
+      background-color: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 12px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .app.shake {
+      animation: screenShake 0.18s linear;
+    }
+
+    @keyframes screenShake {
+      0% { transform: translate(0, 0); }
+      25% { transform: translate(-2px, 1.5px); }
+      50% { transform: translate(2px, -1.5px); }
+      75% { transform: translate(-1.5px, -1px); }
+      100% { transform: translate(0, 0); }
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .brand-title {
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      line-height: 1.15;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .top-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .wanted-stars {
+      display: flex;
+      gap: 2px;
+      padding: 4px 7px;
+      border-radius: 999px;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      font-size: 12px;
+    }
+
+    .star-on { color: var(--accent-gold); }
+    .star-off { color: var(--text-muted); opacity: 0.35; }
+
+    .icon-btn {
+      background-color: var(--bg-card);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 6px 9px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.12s ease, background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .icon-btn:active { transform: scale(0.96); }
+    .icon-btn.active {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px var(--glow);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .stat-box {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 7px 8px;
+      min-width: 0;
+    }
+
+    .stat-label {
+      font-size: 10px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+
+    .stat-val {
+      font-size: 13px;
+      font-weight: 800;
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .nav-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .tab-btn {
+      background-color: var(--bg-card);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 6px;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.16s ease;
+    }
+
+    .tab-btn.active {
+      background-color: var(--bg-elevated);
+      color: var(--text-main);
+      border-color: var(--accent);
+      box-shadow: 0 0 12px var(--glow);
+    }
+
+    .view { display: none; }
+    .view.active { display: block; }
+
+    /* Компактная полоса из 6 базовых упражнений */
+    .ex-strip-wrap {
+      margin-bottom: 8px;
+    }
+
+    .ex-strip-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+      padding: 0 2px;
+    }
+
+    .ex-strip {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: thin;
+    }
+
+    .ex-pill {
+      flex: 0 0 auto;
+      background-color: var(--bg-card);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 6px 10px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.14s ease;
+    }
+
+    .ex-pill.active {
+      background-color: var(--bg-elevated);
+      border-color: var(--accent);
+      box-shadow: 0 0 10px var(--glow);
+    }
+
+    .ex-pill span.mult {
+      color: var(--accent);
+      font-size: 10px;
+    }
+
+    .ex-meta-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 6px 10px;
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .ex-meta-bar strong {
+      color: var(--text-main);
+    }
+
+    .stage-box {
+      position: relative;
+      background: linear-gradient(180deg, var(--stage-top) 0%, var(--stage-bottom) 100%);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      height: 238px;
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+
+    .stage-hud-top {
+      position: absolute;
+      top: 8px;
+      left: 10px;
+      right: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      z-index: 3;
+      pointer-events: none;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .hud-chip {
+      background-color: rgba(15, 18, 24, 0.75);
+      color: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 8px;
+      padding: 3px 8px;
+      backdrop-filter: blur(4px);
+    }
+
+    .pr-flash {
+      position: absolute;
+      top: 38px;
+      right: 10px;
+      background-color: var(--accent-gold);
+      color: #111318;
+      font-size: 10px;
+      font-weight: 900;
+      padding: 3px 8px;
+      border-radius: 999px;
+      opacity: 0;
+      transform: translateY(4px);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 4;
+      pointer-events: none;
+    }
+
+    .pr-flash.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    svg#gymScene {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .rhythm-panel {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 8px 10px;
+      margin-bottom: 10px;
+    }
+
+    .rhythm-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      margin-bottom: 6px;
+    }
+
+    .rhythm-track {
+      position: relative;
+      height: 14px;
+      background-color: var(--bg-elevated);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .rhythm-zone {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 66%;
+      width: 22%;
+      background-color: rgba(34, 197, 94, 0.34);
+      border-left: 1px solid rgba(34, 197, 94, 0.85);
+      border-right: 1px solid rgba(34, 197, 94, 0.85);
+    }
+
+    .rhythm-cursor {
+      position: absolute;
+      top: 1px;
+      bottom: 1px;
+      width: 6px;
+      border-radius: 4px;
+      background-color: var(--accent);
+      left: 0%;
+      box-shadow: 0 0 8px var(--accent);
+    }
+
+    .action-row {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .lift-btn {
+      background-color: var(--accent);
+      color: var(--btn-ink);
+      border: none;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 13px;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 6px 18px var(--glow);
+      transition: transform 0.08s ease, filter 0.15s ease;
+    }
+
+    .lift-btn:active { transform: scale(0.97); }
+
+    .rhythm-btn {
+      background-color: var(--bg-elevated);
+      color: var(--text-main);
+      border: 1px solid var(--accent);
+      border-radius: 12px;
+      padding: 12px 10px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.08s ease, background-color 0.15s ease;
+    }
+
+    .rhythm-btn:active { transform: scale(0.97); }
+
+    .sub-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      margin-bottom: 8px;
+    }
+
+    .card-title {
+      font-size: 12px;
+      font-weight: 800;
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .card-desc {
+      font-size: 11px;
+      color: var(--text-muted);
+      line-height: 1.38;
+      margin-bottom: 8px;
+    }
+
+    .mini-btn {
+      width: 100%;
+      background-color: var(--bg-elevated);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 8px 9px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.08s ease, border-color 0.15s ease;
+    }
+
+    .mini-btn:active { transform: scale(0.97); }
+
+    .mini-btn.accent {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .story-box {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+
+    .portrait-frame {
+      width: 68px;
+      height: 68px;
+      flex: 0 0 68px;
+      border-radius: 12px;
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    .chapter-pill {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 800;
+      color: var(--accent);
+      background-color: var(--bg-elevated);
+      padding: 2px 7px;
+      border-radius: 999px;
+      margin-bottom: 4px;
+    }
+
+    .mission-banner {
+      position: fixed;
+      top: 14px;
+      left: 50%;
+      transform: translate(-50%, -150%);
+      background-color: #101318;
+      color: #f8fafc;
+      border: 1px solid var(--accent-gold);
+      border-radius: 12px;
+      padding: 10px 18px;
+      font-size: 13px;
+      font-weight: 900;
+      letter-spacing: 0.6px;
+      z-index: 50;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      text-align: center;
+      max-width: 92vw;
+    }
+
+    .mission-banner.show {
+      transform: translate(-50%, 0);
+    }
+
+    .settings-drawer {
+      display: none;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+
+    .settings-drawer.open {
+      display: block;
+    }
+
+    .setting-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 12px;
+    }
+
+    .setting-row:last-child {
+      border-bottom: none;
+    }
+
+    .toggle-pill {
+      background-color: var(--bg-elevated);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .toggle-pill.on {
+      border-color: var(--accent-secondary);
+      color: var(--accent-secondary);
+    }
+
+    .theme-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .theme-chip {
+      background-color: var(--bg-elevated);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 7px 5px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .theme-chip.active {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px var(--glow);
+    }
+
+    .status-line {
+      font-size: 11px;
+      color: var(--text-muted);
+      text-align: center;
+      margin-top: 6px;
+      min-height: 16px;
+    }
+
+    @media (max-width: 420px) {
+      .theme-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .action-row {
+        grid-template-columns: 1fr;
+      }
+      .sub-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .app.shake,
+      .mission-banner,
+      .pr-flash {
+        transition: none !important;
+        animation: none !important;
+      }
+    }
+  </style>
+</head>
+<body data-theme="dark">
+  <!-- Баннер успешного завершения миссии / босса -->
+  <div id="missionBanner" class="mission-banner" role="status" aria-live="polite">
+    MISSION PASSED!<br><span id="missionBannerSub" style="font-size:11px;color:#fbbf24;">RESPECT +</span>
+  </div>
+
+  <div class="app" id="appRoot">
+    <!-- Шапка игры: название, звёзды розыска и кнопки звука/настроек -->
+    <header class="top-bar">
+      <div>
+        <div class="brand-title">КОТО-КАЧАЛКА 2.0</div>
+        <div class="brand-sub">Grove Street Gym • Барсик</div>
+      </div>
+      <div class="top-right">
+        <div class="wanted-stars" id="wantedStars" title="Уровень розыска">
+          <span class="star-off">★</span><span class="star-off">★</span><span class="star-off">★</span><span class="star-off">★</span><span class="star-off">★</span>
+        </div>
+        <button type="button" class="icon-btn" id="btnSoundQuick" title="Быстрый переключатель звука">🔊</button>
+        <button type="button" class="icon-btn" id="btnSettingsToggle" title="Настройки">⚙️</button>
+      </div>
+    </header>
+
+    <!-- Выдвижное меню настроек: звуки Web Audio API, виброотклик и 8 тем -->
+    <section class="settings-drawer" id="settingsDrawer" aria-label="Настройки игры">
+      <div class="card-title" style="margin-bottom:4px;">Настройки звука и темы</div>
+      <div class="setting-row">
+        <span>Звуковые эффекты (Web Audio)</span>
+        <button type="button" class="toggle-pill on" id="toggleSfx">ВКЛ</button>
+      </div>
+      <div class="setting-row">
+        <span>Ритм-метроном и сигнал</span>
+        <button type="button" class="toggle-pill on" id="toggleRhythmAudio">ВКЛ</button>
+      </div>
+      <div class="setting-row">
+        <span>Виброотклик</span>
+        <button type="button" class="toggle-pill on" id="toggleVibro">ВКЛ</button>
+      </div>
+      <div style="margin-top:8px;">
+        <div style="font-size:11px;color:var(--text-muted);">Тема оформления:</div>
+        <div class="theme-grid" id="themeGrid">
+          <button type="button" class="theme-chip" data-theme="white">Белая</button>
+          <button type="button" class="theme-chip" data-theme="black">Чёрная</button>
+          <button type="button" class="theme-chip active" data-theme="dark">Графит</button>
+          <button type="button" class="theme-chip" data-theme="gta3">GTA III</button>
+          <button type="button" class="theme-chip" data-theme="gta4">GTA IV</button>
+          <button type="button" class="theme-chip" data-theme="gta5">GTA V</button>
+          <button type="button" class="theme-chip" data-theme="sa">San Andreas</button>
+          <button type="button" class="theme-chip" data-theme="vc">Vice City</button>
+        </div>
+      </div>
+      <div style="margin-top:8px;display:flex;gap:6px;">
+        <button type="button" class="mini-btn" id="btnResetSave">Сбросить прогресс</button>
+      </div>
+    </section>
+
+    <!-- Основные показатели игрока -->
+    <section class="stats-grid" aria-label="Статистика">
+      <div class="stat-box">
+        <div class="stat-label">Сила</div>
+        <div class="stat-val" id="statStrength">10</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">Респект</div>
+        <div class="stat-val" id="statRespect">0</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">Нал ($)</div>
+        <div class="stat-val" id="statCash">$50</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">Повторы</div>
+        <div class="stat-val" id="statReps">0</div>
+      </div>
+    </section>
+
+    <!-- Переключение между режимами игры -->
+    <nav class="nav-tabs" aria-label="Разделы игры">
+      <button type="button" class="tab-btn active" data-tab="gym">ЗАЛ И КАЧ</button>
+      <button type="button" class="tab-btn" data-tab="story">СЮЖЕТ</button>
+      <button type="button" class="tab-btn" data-tab="boss">АРЕНА БОССОВ</button>
+    </nav>
+
+    <!-- ВКЛАДКА 1: ЗАЛ И КАЧ -->
+    <main class="view active" id="view-gym">
+      <div class="ex-strip-wrap">
+        <div class="ex-strip-header">
+          <span>БАЗОВЫЕ УПРАЖНЕНИЯ</span>
+          <span id="exActiveTag">Жим лёжа • x1.15</span>
+        </div>
+        <div class="ex-strip" id="exerciseStrip">
+          <button type="button" class="ex-pill active" data-ex="bench">Жим лёжа <span class="mult">x1.15</span></button>
+          <button type="button" class="ex-pill" data-ex="squat">Приседания <span class="mult">x1.35</span></button>
+          <button type="button" class="ex-pill" data-ex="deadlift">Становая тяга <span class="mult">x1.50</span></button>
+          <button type="button" class="ex-pill" data-ex="ohp">Армейский жим <span class="mult">x1.20</span></button>
+          <button type="button" class="ex-pill" data-ex="pullup">Подтягивания <span class="mult">x1.25</span></button>
+          <button type="button" class="ex-pill" data-ex="dips">Брусья <span class="mult">x1.20</span></button>
+        </div>
+      </div>
+
+      <div class="ex-meta-bar">
+        <div>Мышцы: <strong id="exMuscles">Грудь, трицепс, дельты</strong></div>
+        <div>PR: <strong id="exPr">25 кг</strong></div>
+      </div>
+
+      <div class="stage-box">
+        <div class="stage-hud-top">
+          <span class="hud-chip" id="hudWeight">Штанга: 25 кг</span>
+          <span class="hud-chip" id="hudBuff">Форма: Норма</span>
+        </div>
+        <div class="pr-flash" id="prFlash">NEW PR!</div>
+
+        <svg id="gymScene" viewBox="0 0 480 238" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="floorGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#232830" />
+              <stop offset="100%" stop-color="#14171c" />
+            </linearGradient>
+            <linearGradient id="furGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#f59e0b" />
+              <stop offset="100%" stop-color="#b45309" />
+            </linearGradient>
+          </defs>
+
+          <!-- Стена и пол зала -->
+          <rect x="0" y="0" width="480" height="172" fill="none" stroke="rgba(255,255,255,0.04)" stroke-width="1" />
+          <line x1="0" y1="58" x2="480" y2="58" stroke="rgba(255,255,255,0.05)" stroke-width="1" />
+          <line x1="0" y1="116" x2="480" y2="116" stroke="rgba(255,255,255,0.05)" stroke-width="1" />
+          <rect x="0" y="172" width="480" height="66" fill="url(#floorGrad)" />
+          <line x1="0" y1="172" x2="480" y2="172" stroke="rgba(255,255,255,0.14)" stroke-width="1.5" />
+
+          <!-- Стойка с гантелями справа -->
+          <g id="rackGroup" opacity="0.75">
+            <rect x="386" y="128" width="76" height="6" rx="2" fill="#475569" />
+            <rect x="386" y="152" width="76" height="6" rx="2" fill="#475569" />
+            <rect x="392" y="128" width="5" height="44" fill="#334155" />
+            <rect x="451" y="128" width="5" height="44" fill="#334155" />
+            <circle cx="406" cy="123" r="5" fill="#64748b" />
+            <circle cx="424" cy="123" r="5" fill="#64748b" />
+            <circle cx="442" cy="123" r="5" fill="#64748b" />
+            <circle cx="406" cy="147" r="5.5" fill="#94a3b8" />
+            <circle cx="424" cy="147" r="5.5" fill="#94a3b8" />
+            <circle cx="442" cy="147" r="5.5" fill="#94a3b8" />
+          </g>
+
+          <!-- Динамический слой упражнения -->
+          <g id="exerciseRig"></g>
+
+          <!-- Слой частиц и мела -->
+          <g id="particlesLayer"></g>
+        </svg>
+      </div>
+
+      <!-- Мини-игра Ритм-подход -->
+      <div class="rhythm-panel">
+        <div class="rhythm-top">
+          <span><strong>Ритм-подход</strong> (попади в зелёную зону для +15% силы)</span>
+          <span id="rhythmCombo">Комбо: 0</span>
+        </div>
+        <div class="rhythm-track">
+          <div class="rhythm-zone"></div>
+          <div class="rhythm-cursor" id="rhythmCursor"></div>
+        </div>
+      </div>
+
+      <!-- Основные кнопки тренировки -->
+      <div class="action-row">
+        <button type="button" class="lift-btn" id="btnLift">КАЧАТЬ (+СИЛА)</button>
+        <button type="button" class="rhythm-btn" id="btnRhythm">РИТМ-УДАР</button>
+      </div>
+
+      <!-- Особые механики в стиле GTA -->
+      <div class="sub-grid">
+        <div class="card" style="margin-bottom:0;">
+          <div class="card-title">
+            <span>Заказ Смоука</span>
+            <span style="color:var(--accent-gold);">$25</span>
+          </div>
+          <div class="card-desc" id="smokeOrderText">Два Sprunk и двойной Комбо №9: +25% к силе подхода на 12 сек.</div>
+          <button type="button" class="mini-btn accent" id="btnBuySmoke">Взять заказ</button>
+        </div>
+        <div class="card" style="margin-bottom:0;">
+          <div class="card-title">
+            <span>Ярость Тревора</span>
+            <span style="color:var(--accent-danger);">x3</span>
+          </div>
+          <div class="card-desc">Безумный темп на 8 сек, но растёт уровень розыска (+1★).</div>
+          <button type="button" class="mini-btn" id="btnTrevorRage">Активировать</button>
+        </div>
+      </div>
+    </main>
+
+    <!-- ВКЛАДКА 2: СЮЖЕТНЫЙ РЕЖИМ -->
+    <section class="view" id="view-story" aria-label="Сюжетный режим">
+      <div class="card">
+        <div class="chapter-pill" id="storyChapterLabel">ГЛАВА 1 ИЗ 5</div>
+        <div class="story-box">
+          <svg class="portrait-frame" id="storyPortrait" viewBox="0 0 68 68" xmlns="http://www.w3.org/2000/svg"></svg>
+          <div style="flex:1;min-width:0;">
+            <div class="card-title" id="storySpeaker">Кот-СиДжей</div>
+            <div class="card-desc" id="storyText" style="margin-bottom:6px;">
+              «Возвращаемся в зал на Грув-Стрит, Барсик. Начни с базы — жим лёжа и приседания вернут району уважение».
+            </div>
+            <div style="font-size:11px;color:var(--accent);">Цель: <strong id="storyGoalText">Сделай 15 повторений</strong></div>
+          </div>
+        </div>
+        <div style="margin-top:10px;display:flex;gap:8px;">
+          <button type="button" class="mini-btn accent" id="btnClaimStory">Завершить главу / Проверить цель</button>
+          <button type="button" class="mini-btn" id="btnNextStory" style="max-width:120px;">Далее →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ВКЛАДКА 3: АРЕНА БОССОВ -->
+    <section class="view" id="view-boss" aria-label="Арена боссов">
+      <div class="card">
+        <div class="card-title">
+          <span id="bossName">Офицер Тенпенни (Железный жетон)</span>
+          <span id="bossTimer" style="color:var(--accent-danger);">20с</span>
+        </div>
+        <div class="card-desc" id="bossDesc">
+          Бей по кнопке удара и делай ритм-попадания, чтобы сбить броню босса до истечения таймера.
+        </div>
+        <div style="background-color:var(--bg-elevated);border-radius:8px;height:12px;overflow:hidden;border:1px solid var(--border);margin-bottom:8px;">
+          <div id="bossHpBar" style="height:100%;width:100%;background-color:var(--accent-danger);transition:width 0.14s ease;"></div>
+        </div>
+        <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--text-muted);margin-bottom:8px;">
+          <span id="bossHpText">HP: 300 / 300</span>
+          <span>Награда: +$120 и +45 Респекта</span>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <button type="button" class="lift-btn" id="btnBossHit" style="flex:1;padding:10px;">УДАР ШТАНГОЙ ПО БОССУ</button>
+          <button type="button" class="mini-btn" id="btnBossReset" style="max-width:110px;">Сброс боя</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Строка статуса -->
+    <div class="status-line" id="statusLine">Готов к тренировке в Grove Street Gym.</div>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const STORAGE_KEY = "koto_kachalka_2_save_v1";
+
+      // Справочник 6 базовых упражнений
+      const EXERCISES = {
+        bench: {
+          name: "Жим лёжа",
+          mult: 1.15,
+          muscles: "Грудь, трицепс, дельты",
+          baseKg: 25
+        },
+        squat: {
+          name: "Приседания",
+          mult: 1.35,
+          muscles: "Квадрицепс, ягодицы, кор",
+          baseKg: 40
+        },
+        deadlift: {
+          name: "Становая тяга",
+          mult: 1.50,
+          muscles: "Спина, бицепс бедра, хват",
+          baseKg: 50
+        },
+        ohp: {
+          name: "Армейский жим",
+          mult: 1.20,
+          muscles: "Плечи, трицепс, верх груди",
+          baseKg: 20
+        },
+        pullup: {
+          name: "Подтягивания",
+          mult: 1.25,
+          muscles: "Широчайшие, бицепс, предплечья",
+          baseKg: 15
+        },
+        dips: {
+          name: "Брусья",
+          mult: 1.20,
+          muscles: "Трицепс, низ груди, дельты",
+          baseKg: 20
+        }
+      };
+
+      // Сюжетные главы с камео в духе GTA
+      const STORY_CHAPTERS = [
+        {
+          chapter: "ГЛАВА 1 ИЗ 5",
+          speaker: "Кот-СиДжей",
+          role: "cj",
+          text: "«Снова дома на Грув-Стрит. Начни с базы — разомнись в жиме лёжа и набери первые 15 повторений».",
+          goalType: "reps",
+          goalVal: 15,
+          goalLabel: "Сделай 15 повторений",
+          rewardCash: 40,
+          rewardRespect: 20
+        },
+        {
+          chapter: "ГЛАВА 2 ИЗ 5",
+          speaker: "Биг Смоук",
+          role: "smoke",
+          text: "«Мне два Sprunk, большую порцию и чтобы ты набрал 65 силы. Без ног и спины на районе делать нечего».",
+          goalType: "strength",
+          goalVal: 65,
+          goalLabel: "Достигни 65 силы",
+          rewardCash: 65,
+          rewardRespect: 35
+        },
+        {
+          chapter: "ГЛАВА 3 ИЗ 5",
+          speaker: "Тревор Филипс",
+          role: "trevor",
+          text: "«Сделай серию ритм-ударов и почувствуй, как гудит железо! Комбо 4 в ритме — и я скажу, что ты живой».",
+          goalType: "combo",
+          goalVal: 4,
+          goalLabel: "Набери ритм-комбо 4",
+          rewardCash: 80,
+          rewardRespect: 45
+        },
+        {
+          chapter: "ГЛАВА 4 ИЗ 5",
+          speaker: "Франклин и Чоп",
+          role: "franklin",
+          text: "«Чоп одобряет твой хват. Подними общую силу до 140, чтобы выйти на серьёзный уровень».",
+          goalType: "strength",
+          goalVal: 140,
+          goalLabel: "Достигни 140 силы",
+          rewardCash: 100,
+          rewardRespect: 60
+        },
+        {
+          chapter: "ГЛАВА 5 ИЗ 5",
+          speaker: "Офицер Тенпенни",
+          role: "tenpenny",
+          text: "«Думаешь, район твой? Победи босса на Арене Боссов и докажи, что у тебя стальной характер».",
+          goalType: "boss",
+          goalVal: 1,
+          goalLabel: "Победи босса на Арене",
+          rewardCash: 150,
+          rewardRespect: 100
+        }
+      ];
+
+      function createDefaultState() {
+        return {
+          strength: 10,
+          respect: 0,
+          cash: 50,
+          reps: 0,
+          wanted: 0,
+          exercise: "bench",
+          pr: {
+            bench: 25,
+            squat: 40,
+            deadlift: 50,
+            ohp: 20,
+            pullup: 15,
+            dips: 20
+          },
+          storyIndex: 0,
+          bossWins: 0,
+          bossHp: 300,
+          bossMaxHp: 300,
+          settings: {
+            sfx: true,
+            rhythmAudio: true,
+            vibro: true,
+            theme: "dark"
+          }
+        };
+      }
+
+      // Безопасная загрузка сохранения из localStorage с запасным объектом в памяти
+      let memoryState = createDefaultState();
+
+      function safeLoadState() {
+        const base = createDefaultState();
+        try {
+          const raw = window.localStorage.getItem(STORAGE_KEY);
+          if (!raw) return base;
+          const parsed = JSON.parse(raw);
+          return {
+            ...base,
+            ...parsed,
+            pr: { ...base.pr, ...(parsed && parsed.pr ? parsed.pr : {}) },
+            settings: { ...base.settings, ...(parsed && parsed.settings ? parsed.settings : {}) }
+          };
+        } catch (_) {
+          return {
+            ...memoryState,
+            pr: { ...memoryState.pr },
+            settings: { ...memoryState.settings }
+          };
+        }
+      }
+
+      function safeSaveState(st) {
+        memoryState = {
+          ...st,
+          pr: { ...st.pr },
+          settings: { ...st.settings }
+        };
+        try {
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(st));
+        } catch (_) {}
+      }
+
+      let state = safeLoadState();
+      let smokeBuffUntil = 0;
+      let trevorBuffUntil = 0;
+      let rhythmPos = 0;
+      let rhythmDir = 1;
+      let rhythmCombo = 0;
+      let liftPhase = 0;
+      let liftAnimating = false;
+      let bossTimeLeft = 20;
+      let particles = [];
+      let audioCtx = null;
+
+      // Инициализация Web Audio API
+      function ensureAudio() {
+        try {
+          if (!audioCtx) {
+            const Ctx = window.AudioContext || window.webkitAudioContext;
+            if (Ctx) audioCtx = new Ctx();
+          }
+          if (audioCtx && audioCtx.state === "suspended") {
+            audioCtx.resume().catch(() => {});
+          }
+        } catch (_) {}
+      }
+
+      function playTone(freq, duration, type, gainVal) {
+        if (!state.settings.sfx) return;
+        try {
+          ensureAudio();
+          if (!audioCtx) return;
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = type || "triangle";
+          osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+          gain.gain.setValueAtTime(gainVal || 0.06, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.0008, audioCtx.currentTime + (duration || 0.12));
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start();
+          osc.stop(audioCtx.currentTime + (duration || 0.12));
+        } catch (_) {}
+      }
+
+      function playMissionFanfare() {
+        if (!state.settings.sfx) return;
+        const notes = [523.25, 659.25, 783.99, 1046.5];
+        notes.forEach((n, idx) => {
+          setTimeout(() => playTone(n, 0.16, "triangle", 0.08), idx * 95);
+        });
+      }
+
+      function triggerVibro(ms) {
+        if (!state.settings.vibro) return;
+        try {
+          if (typeof navigator !== "undefined" && typeof navigator.vibrate === "function") {
+            navigator.vibrate(ms || 20);
+          }
+        } catch (_) {}
+      }
+
+      function triggerShake() {
+        try {
+          const app = document.getElementById("appRoot");
+          if (!app) return;
+          app.classList.remove("shake");
+          void app.offsetWidth;
+          app.classList.add("shake");
+        } catch (_) {}
+      }
+
+      function showPrFlash() {
+        const el = document.getElementById("prFlash");
+        if (!el) return;
+        el.classList.add("show");
+        setTimeout(() => el.classList.remove("show"), 1100);
+      }
+
+      function showMissionBanner(title, sub) {
+        const banner = document.getElementById("missionBanner");
+        const subEl = document.getElementById("missionBannerSub");
+        if (!banner) return;
+        if (banner.firstChild) {
+          banner.firstChild.textContent = title || "MISSION PASSED!";
+        }
+        if (subEl) subEl.textContent = sub || "RESPECT +";
+        banner.classList.add("show");
+        playMissionFanfare();
+        setTimeout(() => banner.classList.remove("show"), 2400);
+      }
+
+      function spawnParticles(cx, cy, color, count) {
+        for (let i = 0; i < (count || 8); i++) {
+          const angle = (Math.PI * 2 * i) / (count || 8) + (Math.random() - 0.5) * 0.5;
+          const speed = 1.4 + Math.random() * 2.4;
+          particles.push({
+            x: cx,
+            y: cy,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - 1.2,
+            life: 1,
+            color: color || "#e2e8f0"
+          });
+        }
+      }
+
+      function getActiveMultiplier() {
+        const now = Date.now();
+        const ex = EXERCISES[state.exercise] || EXERCISES.bench;
+        let m = ex.mult;
+        if (now < smokeBuffUntil) m *= 1.25;
+        if (now < trevorBuffUntil) m *= 3.0;
+        return m;
+      }
+
+      function getCurrentBarWeight() {
+        const ex = EXERCISES[state.exercise] || EXERCISES.bench;
+        return Math.round(ex.baseKg + state.strength * 0.65);
+      }
+
+      function setStatus(msg) {
+        const el = document.getElementById("statusLine");
+        if (el) el.textContent = msg;
+      }
+
+      function applyTheme(themeName) {
+        const valid = ["white", "black", "dark", "gta3", "gta4", "gta5", "sa", "vc"];
+        const chosen = valid.includes(themeName) ? themeName : "dark";
+        state.settings.theme = chosen;
+        document.body.setAttribute("data-theme", chosen);
+        document.querySelectorAll(".theme-chip").forEach((chip) => {
+          chip.classList.toggle("active", chip.getAttribute("data-theme") === chosen);
+        });
+        safeSaveState(state);
+      }
+
+      function renderWantedStars() {
+        const wrap = document.getElementById("wantedStars");
+        if (!wrap) return;
+        const stars = wrap.querySelectorAll("span");
+        stars.forEach((s, idx) => {
+          s.className = idx < state.wanted ? "star-on" : "star-off";
+        });
+      }
+
+      function renderPortrait(role) {
+        const svg = document.getElementById("storyPortrait");
+        if (!svg) return;
+        const palettes = {
+          cj: { fur: "#d97706", shirt: "#f8fafc", band: "#16a34a" },
+          smoke: { fur: "#92400e", shirt: "#15803d", band: "#facc15" },
+          trevor: { fur: "#cbd5e1", shirt: "#e2e8f0", band: "#ef4444" },
+          franklin: { fur: "#78350f", shirt: "#22c55e", band: "#38bdf8" },
+          tenpenny: { fur: "#64748b", shirt: "#1e293b", band: "#f59e0b" }
+        };
+        const p = palettes[role] || palettes.cj;
+        svg.innerHTML = `
+          <rect width="68" height="68" fill="#181c24" />
+          <polygon points="14,24 22,8 30,22" fill="${p.fur}" />
+          <polygon points="54,24 46,8 38,22" fill="${p.fur}" />
+          <circle cx="34" cy="34" r="18" fill="${p.fur}" />
+          <circle cx="27" cy="32" r="2.6" fill="#0f172a" />
+          <circle cx="41" cy="32" r="2.6" fill="#0f172a" />
+          <polygon points="34,35 31,39 37,39" fill="#fb7185" />
+          <path d="M27,43 Q34,47 41,43" stroke="#0f172a" stroke-width="2" fill="none" />
+          <rect x="16" y="48" width="36" height="20" rx="8" fill="${p.shirt}" />
+          <rect x="18" y="47" width="32" height="5" fill="${p.band}" />
+        `;
+      }
+
+      function renderStory() {
+        const ch = STORY_CHAPTERS[state.storyIndex % STORY_CHAPTERS.length];
+        document.getElementById("storyChapterLabel").textContent = ch.chapter;
+        document.getElementById("storySpeaker").textContent = ch.speaker;
+        document.getElementById("storyText").textContent = ch.text;
+        document.getElementById("storyGoalText").textContent = ch.goalLabel;
+        renderPortrait(ch.role);
+      }
+
+      function renderBoss() {
+        const bossNames = [
+          "Офицер Тенпенни (Железный жетон)",
+          "Биг Смоук (Король Комбо №9)",
+          "Тревор Филипс (Ярость Пустыни)"
+        ];
+        const idx = state.bossWins % bossNames.length;
+        document.getElementById("bossName").textContent = bossNames[idx];
+        document.getElementById("bossHpText").textContent = `HP: ${Math.max(0, Math.round(state.bossHp))} / ${state.bossMaxHp}`;
+        document.getElementById("bossTimer").textContent = `${bossTimeLeft}с`;
+        const pct = Math.max(0, Math.min(100, (state.bossHp / state.bossMaxHp) * 100));
+        document.getElementById("bossHpBar").style.width = `${pct}%`;
+      }
+
+      function renderUI() {
+        const ex = EXERCISES[state.exercise] || EXERCISES.bench;
+        const now = Date.now();
+        const weight = getCurrentBarWeight();
+        const currentPr = Math.max(state.pr[state.exercise] || ex.baseKg, weight);
+
+        document.getElementById("statStrength").textContent = Math.floor(state.strength);
+        document.getElementById("statRespect").textContent = Math.floor(state.respect);
+        document.getElementById("statCash").textContent = `$${Math.floor(state.cash)}`;
+        document.getElementById("statReps").textContent = Math.floor(state.reps);
+
+        document.getElementById("exActiveTag").textContent = `${ex.name} • x${ex.mult.toFixed(2)}`;
+        document.getElementById("exMuscles").textContent = ex.muscles;
+        document.getElementById("exPr").textContent = `${currentPr} кг`;
+        document.getElementById("hudWeight").textContent = `Штанга: ${weight} кг`;
+
+        let buffLabel = "Форма: Норма";
+        if (now < trevorBuffUntil) buffLabel = "ЯРОСТЬ ТРЕВОРА x3";
+        else if (now < smokeBuffUntil) buffLabel = "ЗАКАЗ СМОУКА +25%";
+        document.getElementById("hudBuff").textContent = buffLabel;
+
+        document.querySelectorAll(".ex-pill").forEach((btn) => {
+          btn.classList.toggle("active", btn.getAttribute("data-ex") === state.exercise);
+        });
+
+        document.getElementById("rhythmCombo").textContent = `Комбо: ${rhythmCombo}`;
+        document.getElementById("toggleSfx").textContent = state.settings.sfx ? "ВКЛ" : "ВЫКЛ";
+        document.getElementById("toggleSfx").classList.toggle("on", state.settings.sfx);
+        document.getElementById("toggleRhythmAudio").textContent = state.settings.rhythmAudio ? "ВКЛ" : "ВЫКЛ";
+        document.getElementById("toggleRhythmAudio").classList.toggle("on", state.settings.rhythmAudio);
+        document.getElementById("toggleVibro").textContent = state.settings.vibro ? "ВКЛ" : "ВЫКЛ";
+        document.getElementById("toggleVibro").classList.toggle("on", state.settings.vibro);
+        document.getElementById("btnSoundQuick").textContent = state.settings.sfx ? "🔊" : "🔇";
+
+        renderWantedStars();
+        renderStory();
+        renderBoss();
+      }
+
+      // Отрисовка сцены выбранного упражнения
+      function renderExerciseScene() {
+        const rig = document.getElementById("exerciseRig");
+        if (!rig) return;
+
+        const p = liftPhase;
+        const stroke = p * 14;
+        const showBandana = state.strength >= 25;
+        const showChain = state.strength >= 60;
+        const plateCount = Math.min(4, 1 + Math.floor(state.strength / 45));
+
+        const renderPlates = (x, y, h, dir) => {
+          let out = "";
+          for (let i = 0; i < plateCount; i++) {
+            const px = x + i * 6 * dir - (dir < 0 ? 5 : 0);
+            const ph = h - i * 3;
+            const py = y - ph / 2;
+            out += `<rect x="${px}" y="${py}" width="5" height="${ph}" rx="1.5" fill="${i % 2 === 0 ? "#334155" : "#475569"}" stroke="#0f172a" stroke-width="0.8" />`;
+          }
+          return out;
+        };
+
+        if (state.exercise === "bench") {
+          const barY = 104 - stroke * 1.3;
+          rig.innerHTML = `
+            <polygon points="120,164 320,136 336,146 136,174" fill="#1e293b" stroke="#475569" stroke-width="1.2" />
+            <rect x="136" y="168" width="8" height="20" fill="#334155" />
+            <rect x="298" y="144" width="8" height="20" fill="#334155" />
+            <ellipse cx="222" cy="144" rx="48" ry="13" fill="url(#furGrad)" stroke="#78350f" stroke-width="1.2" />
+            ${showChain ? `<path d="M248,136 Q256,144 248,152" stroke="#facc15" stroke-width="2" fill="none" />` : ""}
+            <path d="M178,150 L156,176 L142,188" stroke="#d97706" stroke-width="7" stroke-linecap="round" fill="none" />
+            <path d="M192,152 L174,178 L162,190" stroke="#b45309" stroke-width="7" stroke-linecap="round" fill="none" />
+            <circle cx="274" cy="134" r="14" fill="url(#furGrad)" stroke="#78350f" stroke-width="1.2" />
+            <polygon points="264,123 268,112 275,121" fill="#d97706" />
+            <polygon points="278,122 285,112 287,124" fill="#d97706" />
+            ${showBandana ? `<path d="M261,129 Q274,125 287,129" stroke="#22c55e" stroke-width="3" fill="none" />` : ""}
+            <circle cx="279" cy="133" r="1.8" fill="#0f172a" />
+            <line x1="234" y1="140" x2="178" y2="${barY}" stroke="#f59e0b" stroke-width="6.5" stroke-linecap="round" />
+            <line x1="252" y1="138" x2="298" y2="${barY}" stroke="#d9770b" stroke-width="6.5" stroke-linecap="round" />
+            <line x1="120" y1="${barY}" x2="356" y2="${barY}" stroke="#cbd5e1" stroke-width="4" stroke-linecap="round" />
+            ${renderPlates(142, barY, 28, -1)}
+            ${renderPlates(334, barY, 28, 1)}
+          `;
+          return;
+        }
+
+        if (state.exercise === "squat") {
+          const hipY = 128 + stroke * 1.35;
+          const kneeY = 152 + stroke * 0.65;
+          const barY = 92 + stroke * 1.35;
+          rig.innerHTML = `
+            <path d="M236,${hipY} L242,${barY + 4}" stroke="#f59e0b" stroke-width="18" stroke-linecap="round" />
+            ${showChain ? `<circle cx="242" cy="${barY + 14}" r="6" stroke="#facc15" stroke-width="2" fill="none" />` : ""}
+            <circle cx="243" cy="${barY - 8}" r="14" fill="url(#furGrad)" stroke="#78350f" stroke-width="1.2" />
+            <polygon points="233,${barY - 19} 237,${barY - 30} 244,${barY - 21}" fill="#d97706" />
+            <polygon points="247,${barY - 20} 254,${barY - 30} 256,${barY - 18}" fill="#d97706" />
+            ${showBandana ? `<path d="M230,${barY - 12} Q243,${barY - 16} 256,${barY - 12}" stroke="#22c55e" stroke-width="3" fill="none" />` : ""}
+            <circle cx="248" cy="${barY - 9}" r="1.8" fill="#0f172a" />
+            <path d="M240,${barY + 6} L218,${barY + 16} L196,${barY}" stroke="#f59e0b" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+            <path d="M246,${barY + 6} L268,${barY + 16} L290,${barY}" stroke="#d9770b" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+            <polyline points="236,${hipY} 214,${kneeY} 222,188" stroke="#d97706" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+            <polyline points="240,${hipY} 262,${kneeY} 256,188" stroke="#b45309" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+            <line x1="138" y1="${barY}" x2="348" y2="${barY}" stroke="#e2e8f0" stroke-width="4.5" stroke-linecap="round" />
+            ${renderPlates(162, barY, 32, -1)}
+            ${renderPlates(324, barY, 32, 1)}
+          `;
+          return;
+        }
+
+        if (state.exercise === "deadlift") {
+          const pull = stroke * 1.45;
+          const barY = 162 - pull;
+          const hipY = 126 - pull * 0.55;
+          rig.innerHTML = `
+            <rect x="135" y="176" width="210" height="8" rx="3" fill="#334155" />
+            <line x1="224" y1="${hipY}" x2="218" y2="150" stroke="#d97706" stroke-width="9" stroke-linecap="round" />
+            <line x1="218" y1="150" x2="214" y2="174" stroke="#b45309" stroke-width="7.5" stroke-linecap="round" />
+            <ellipse cx="208" cy="175" rx="11" ry="4" fill="#92400e" />
+            <line x1="256" y1="${hipY}" x2="262" y2="150" stroke="#d97706" stroke-width="9" stroke-linecap="round" />
+            <line x1="262" y1="150" x2="266" y2="174" stroke="#b45309" stroke-width="7.5" stroke-linecap="round" />
+            <ellipse cx="272" cy="175" rx="11" ry="4" fill="#92400e" />
+            <path d="M220,${hipY} L260,${hipY} L266,${hipY - 34} L214,${hipY - 34} Z" fill="url(#furGrad)" stroke="#78350f" stroke-width="1.2" />
+            ${showChain ? `<path d="M228,${hipY - 32} Q240,${hipY - 20} 252,${hipY - 32}" stroke="#facc15" stroke-width="2.2" fill="none" />` : ""}
+            <circle cx="240" cy="${hipY - 48}" r="14" fill="url(#furGrad)" stroke="#78350f" stroke-width="1.2" />
+            <polygon points="227,${hipY - 56} 231,${hipY - 68} 237,${hipY - 58}" fill="#d97706" />
+            <polygon points="253,${hipY - 56} 249,${hipY - 68} 243,${hipY - 58}" fill="#d97706" />
+            ${showBandana ? `<rect x="227" y="${hipY - 55}" width="26" height="4" rx="2" fill="#22c55e" />` : ""}
+            <circle cx="235" cy="${hipY - 49}" r="1.8" fill="#0f172a" />
+            <circle cx="245" cy="${hipY - 49}" r="1.8" fill="#0f172a" />
+            <line x1="216" y1="${hipY - 30}" x2="204" y2="${barY}" stroke="#f59e0b" stroke-width="6.5" stroke-linecap="round" />
+            <line x1="264" y1="${hipY - 30}" x2="276" y2="${barY}" stroke="#f59e0b" stroke-width="6.5" stroke-linecap="round" />
+            <line x1="142" y1="${barY}" x2="338" y2="${barY}" stroke="#e2e8f0" stroke-width="4.5" stroke-linecap="round" />
+            ${renderPlates(166, barY, 34, -1)}
+            ${renderPlates(314, barY, 34, 1)}
+          `;
+          return;
+        }
+
+        if (state.exercise === "ohp") {
+          const barY = 96 - stroke * 1.9;
+          rig.innerHTML = `
+            <line x1="226" y1="144" x2="222" y2="188" stroke="#d97706" stroke-width="8" stroke-linecap="round" />
+            <line x1="254" y1="144" x2="258" y2="188" stroke="#b45309" stroke-width="8" stroke-linecap="round" />
+            <rect x="220" y="98" width="40" height="48" rx="12" fill="url(#furGrad)" stroke="#78350f" stroke-width="1.2" />
+            ${showChain ? `<path d="M229,102 Q240,114 251,102" stroke="#facc15" stroke-width="2.2" fill="none" />` : ""}
+            <circle cx="240" cy="82" r="14" fill="url(#furGrad)" stroke="#78350f" stroke-width="1.2" />
+            <polygon points="227,74 231,62 237,72" fill="#d97706" />
+            <polygon points="253,74 249,62 243,72" fill="#d97706" />
+            ${showBandana ? `<rect x="227" y="75" width="26" height="4" rx="2" fill="#22c55e" />` : ""}
+            <circle cx="235" cy="81" r="1.8" fill="#0f172a" />
+            <circle cx="245" cy="81" r="1.8" fill="#0f172a" />
+            <polyline points="222,104 202,${(104 + barY) / 2} 204,${barY}" stroke="#f59e0b" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+            <polyline points="258,104 278,${(104 + barY) / 2} 276,${barY}" stroke="#f59e0b" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+            <line x1="152" y1="${barY}" x2="328" y2="${barY}" stroke="#e2e8f0" stroke-width="4" stroke-linecap="round" />
+            ${renderPlates(174, barY, 28, -1)}
+            ${renderPlates(306, barY, 28, 1)}
+          `;
+          return;
+        }
+
+        if (state.exercise === "pullup") {
+          const bodyY = 128 - stroke * 1.45;
+          rig.innerHTML = `
+            <line x1="150" y1="64" x2="330" y2="64" stroke="#94a3b8" stroke-width="5" stroke-linecap="round" />
+            <line x1="208" y1="64" x2="216" y2="${bodyY - 22}" stroke="#f59e0b" stroke-width="6.5" stroke-linecap="round" />
+            <line x1="272" y1="64" x2="264" y2="${bodyY - 22}" stroke="#f59e0b" stroke-width="6.5" stroke-linecap="round" />
+            <rect x="214" y="${bodyY - 24}" width="52" height="44" rx="14" fill="url(#furGrad)" stroke="#78350f" stroke-width="1.2" />
+            ${showChain ? `<path d="M228,${bodyY - 20} Q240,${bodyY - 8} 252,${bodyY - 20}" stroke="#facc15" stroke-width="2.2" fill="none" />` : ""}
+            <circle cx="240" cy="${bodyY - 36}" r="13" fill="url(#furGrad)" stroke="#78350f" stroke-width="1.2" />
+            <polygon points="228,${bodyY - 44} 232,${bodyY - 55} 238,${bodyY - 45}" fill="#d97706" />
+            <polygon points="252,${bodyY - 44} 248,${bodyY - 55} 242,${bodyY - 45}" fill="#d97706" />
+            ${showBandana ? `<rect x="228" y="${bodyY - 43}" width="24" height="3.5" rx="1.5" fill="#22c55e" />` : ""}
+            <circle cx="235" cy="${bodyY - 37}" r="1.7" fill="#0f172a" />
+            <circle cx="245" cy="${bodyY - 37}" r="1.7" fill="#0f172a" />
+            <line x1="226" y1="${bodyY + 20}" x2="224" y2="${bodyY + 46}" stroke="#d97706" stroke-width="7" stroke-linecap="round" />
+            <line x1="254" y1="${bodyY + 20}" x2="256" y2="${bodyY + 46}" stroke="#b45309" stroke-width="7" stroke-linecap="round" />
+          `;
+          return;
+        }
+
+        const dipY = 122 + stroke * 1.25;
+        rig.innerHTML = `
+          <line x1="175" y1="138" x2="305" y2="138" stroke="#94a3b8" stroke-width="4.5" stroke-linecap="round" />
+          <line x1="186" y1="138" x2="186" y2="188" stroke="#475569" stroke-width="4" />
+          <line x1="294" y1="138" x2="294" y2="188" stroke="#475569" stroke-width="4" />
+          <polyline points="212,138 206,${dipY} 222,${dipY + 8}" stroke="#f59e0b" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+          <polyline points="268,138 274,${dipY} 258,${dipY + 8}" stroke="#f59e0b" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+          <rect x="218" y="${dipY - 12}" width="44" height="40" rx="12" fill="url(#furGrad)" stroke="#78350f" stroke-width="1.2" />
+          ${showChain ? `<path d="M229,${dipY - 10} Q240,${dipY} 251,${dipY - 10}" stroke="#facc15" stroke-width="2" fill="none" />` : ""}
+          <circle cx="240" cy="${dipY - 25}" r="13" fill="url(#furGrad)" stroke="#78350f" stroke-width="1.2" />
+          <polygon points="228,${dipY - 33} 232,${dipY - 44} 238,${dipY - 34}" fill="#d97706" />
+          <polygon points="252,${dipY - 33} 248,${dipY - 44} 242,${dipY - 34}" fill="#d97706" />
+          ${showBandana ? `<rect x="228" y="${dipY - 32}" width="24" height="3.5" rx="1.5" fill="#22c55e" />` : ""}
+          <circle cx="235" cy="${dipY - 26}" r="1.7" fill="#0f172a" />
+          <circle cx="245" cy="${dipY - 26}" r="1.7" fill="#0f172a" />
+          <line x1="228" y1="${dipY + 28}" x2="224" y2="${dipY + 48}" stroke="#d97706" stroke-width="7" stroke-linecap="round" />
+          <line x1="252" y1="${dipY + 28}" x2="256" y2="${dipY + 48}" stroke="#b45309" stroke-width="7" stroke-linecap="round" />
+        `;
+      }
+
+      function renderParticles() {
+        const layer = document.getElementById("particlesLayer");
+        if (!layer) return;
+        layer.innerHTML = particles
+          .map((pt) => `<circle cx="${pt.x.toFixed(1)}" cy="${pt.y.toFixed(1)}" r="${(pt.life * 3.5).toFixed(1)}" fill="${pt.color}" opacity="${pt.life.toFixed(2)}" />`)
+          .join("");
+      }
+
+      function performLift(bonusMult) {
+        ensureAudio();
+        const mult = getActiveMultiplier() * (bonusMult || 1);
+        const gain = Math.max(1, 1.2 * mult);
+        state.strength += gain;
+        state.reps += 1;
+        state.respect += Math.max(1, Math.round(mult));
+
+        const weight = getCurrentBarWeight();
+        if (weight > (state.pr[state.exercise] || 0)) {
+          state.pr[state.exercise] = weight;
+          showPrFlash();
+        }
+
+        if (state.reps % 9 === 0) {
+          state.wanted = Math.min(5, state.wanted + 1);
+          if (state.wanted === 5) {
+            state.cash += 35;
+            setStatus("5★ Розыск! Выпал бонусный ящик с протеином (+$35).");
+          }
+        }
+
+        liftAnimating = true;
+        liftPhase = 1;
+        playTone(210 + Math.min(280, state.strength), 0.09, "triangle", 0.06);
+        triggerVibro(15);
+        if (weight >= 65) triggerShake();
+        spawnParticles(240, 110, "#e2e8f0", 7);
+
+        safeSaveState(state);
+        renderUI();
+        renderExerciseScene();
+      }
+
+      function performRhythmHit() {
+        ensureAudio();
+        const inZone = rhythmPos >= 66 && rhythmPos <= 88;
+        if (inZone) {
+          rhythmCombo += 1;
+          if (state.settings.rhythmAudio) {
+            playTone(660 + rhythmCombo * 40, 0.11, "sine", 0.07);
+          }
+          performLift(1.15);
+          setStatus(`Ритм-попадание! Комбо ${rhythmCombo} (+15% к силе подхода).`);
+        } else {
+          rhythmCombo = 0;
+          if (state.settings.rhythmAudio) {
+            playTone(150, 0.1, "sawtooth", 0.04);
+          }
+          setStatus("Мимо зелёной зоны — ритм-комбо сброшено.");
+          renderUI();
+        }
+      }
+
+      function claimStoryGoal() {
+        const ch = STORY_CHAPTERS[state.storyIndex % STORY_CHAPTERS.length];
+        let met = false;
+        if (ch.goalType === "reps") met = state.reps >= ch.goalVal;
+        else if (ch.goalType === "strength") met = state.strength >= ch.goalVal;
+        else if (ch.goalType === "combo") met = rhythmCombo >= ch.goalVal;
+        else if (ch.goalType === "boss") met = state.bossWins >= ch.goalVal;
+
+        if (!met) {
+          setStatus(`Цель ещё не выполнена: ${ch.goalLabel}.`);
+          return;
+        }
+
+        state.cash += ch.rewardCash;
+        state.respect += ch.rewardRespect;
+        state.storyIndex = (state.storyIndex + 1) % STORY_CHAPTERS.length;
+        safeSaveState(state);
+        showMissionBanner("MISSION PASSED!", `+$${ch.rewardCash} • +${ch.rewardRespect} RESPECT`);
+        setStatus(`Глава пройдена! Получено $${ch.rewardCash} и +${ch.rewardRespect} респекта.`);
+        renderUI();
+      }
+
+      function hitBoss() {
+        ensureAudio();
+        const dmg = Math.max(12, Math.round(state.strength * 0.45 + rhythmCombo * 8));
+        state.bossHp -= dmg;
+        playTone(170, 0.1, "square", 0.05);
+        triggerShake();
+        triggerVibro(20);
+
+        if (state.bossHp <= 0) {
+          state.bossWins += 1;
+          state.cash += 120;
+          state.respect += 45;
+          state.bossMaxHp += 75;
+          state.bossHp = state.bossMaxHp;
+          bossTimeLeft = 20;
+          showMissionBanner("BOSS DEFEATED!", "+$120 • +45 RESPECT");
+          setStatus("Босс повержен! Награда: +$120 и +45 респекта.");
+        } else {
+          setStatus(`Удар по боссу нанёс ${dmg} урона!`);
+        }
+
+        safeSaveState(state);
+        renderUI();
+      }
+
+      // Привязка обработчиков событий
+      document.querySelectorAll(".tab-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const tab = btn.getAttribute("data-tab");
+          document.querySelectorAll(".tab-btn").forEach((b) => b.classList.toggle("active", b === btn));
+          document.querySelectorAll(".view").forEach((v) => v.classList.toggle("active", v.id === `view-${tab}`));
+        });
+      });
+
+      document.querySelectorAll(".ex-pill").forEach((pill) => {
+        pill.addEventListener("click", () => {
+          const exKey = pill.getAttribute("data-ex");
+          if (!EXERCISES[exKey]) return;
+          state.exercise = exKey;
+          liftPhase = 0;
+          safeSaveState(state);
+          renderUI();
+          renderExerciseScene();
+          setStatus(`Выбрано упражнение: ${EXERCISES[exKey].name}.`);
+        });
+      });
+
+      document.getElementById("btnLift").addEventListener("click", () => performLift(1));
+      document.getElementById("btnRhythm").addEventListener("click", performRhythmHit);
+
+      document.getElementById("btnBuySmoke").addEventListener("click", () => {
+        if (state.cash < 25) {
+          setStatus("Не хватает $25 на заказ Биг Смоука.");
+          return;
+        }
+        state.cash -= 25;
+        smokeBuffUntil = Date.now() + 12000;
+        playTone(587.33, 0.14, "triangle", 0.07);
+        safeSaveState(state);
+        renderUI();
+        setStatus("Заказ Биг Смоука получен! +25% к силе на 12 сек.");
+      });
+
+      document.getElementById("btnTrevorRage").addEventListener("click", () => {
+        trevorBuffUntil = Date.now() + 8000;
+        state.wanted = Math.min(5, state.wanted + 1);
+        playTone(130, 0.2, "sawtooth", 0.08);
+        triggerShake();
+        safeSaveState(state);
+        renderUI();
+        setStatus("Ярость Тревора x3 активирована на 8 сек! Розыск +1★.");
+      });
+
+      document.getElementById("btnClaimStory").addEventListener("click", claimStoryGoal);
+      document.getElementById("btnNextStory").addEventListener("click", () => {
+        state.storyIndex = (state.storyIndex + 1) % STORY_CHAPTERS.length;
+        safeSaveState(state);
+        renderStory();
+      });
+
+      document.getElementById("btnBossHit").addEventListener("click", hitBoss);
+      document.getElementById("btnBossReset").addEventListener("click", () => {
+        state.bossHp = state.bossMaxHp;
+        bossTimeLeft = 20;
+        safeSaveState(state);
+        renderBoss();
+        setStatus("Арена боссов сброшена.");
+      });
+
+      document.getElementById("btnSettingsToggle").addEventListener("click", () => {
+        const drawer = document.getElementById("settingsDrawer");
+        const btn = document.getElementById("btnSettingsToggle");
+        const open = drawer.classList.toggle("open");
+        btn.classList.toggle("active", open);
+      });
+
+      document.getElementById("btnSoundQuick").addEventListener("click", () => {
+        state.settings.sfx = !state.settings.sfx;
+        safeSaveState(state);
+        renderUI();
+      });
+
+      document.getElementById("toggleSfx").addEventListener("click", () => {
+        state.settings.sfx = !state.settings.sfx;
+        safeSaveState(state);
+        renderUI();
+      });
+
+      document.getElementById("toggleRhythmAudio").addEventListener("click", () => {
+        state.settings.rhythmAudio = !state.settings.rhythmAudio;
+        safeSaveState(state);
+        renderUI();
+      });
+
+      document.getElementById("toggleVibro").addEventListener("click", () => {
+        state.settings.vibro = !state.settings.vibro;
+        safeSaveState(state);
+        renderUI();
+      });
+
+      document.querySelectorAll(".theme-chip").forEach((chip) => {
+        chip.addEventListener("click", () => {
+          applyTheme(chip.getAttribute("data-theme"));
+        });
+      });
+
+      document.getElementById("btnResetSave").addEventListener("click", () => {
+        state = createDefaultState();
+        rhythmCombo = 0;
+        bossTimeLeft = 20;
+        safeSaveState(state);
+        applyTheme(state.settings.theme);
+        renderUI();
+        renderExerciseScene();
+        setStatus("Прогресс сброшен к начальным значениям.");
+      });
+
+      // Таймер арены боссов и постепенное спадание розыска
+      setInterval(() => {
+        const bossView = document.getElementById("view-boss");
+        if (bossView && bossView.classList.contains("active")) {
+          bossTimeLeft -= 1;
+          if (bossTimeLeft <= 0) {
+            bossTimeLeft = 20;
+            state.bossHp = state.bossMaxHp;
+            setStatus("Время вышло! Босс восстановил здоровье.");
+          }
+          renderBoss();
+        }
+        if (state.wanted > 0 && Math.random() < 0.25) {
+          state.wanted -= 1;
+          renderWantedStars();
+        }
+      }, 1000);
+
+      // Цикл покадровой анимации
+      function frameLoop() {
+        rhythmPos += rhythmDir * 1.45;
+        if (rhythmPos >= 96) {
+          rhythmPos = 96;
+          rhythmDir = -1;
+        } else if (rhythmPos <= 0) {
+          rhythmPos = 0;
+          rhythmDir = 1;
+        }
+        const cursor = document.getElementById("rhythmCursor");
+        if (cursor) cursor.style.left = `${rhythmPos}%`;
+
+        if (liftAnimating) {
+          liftPhase -= 0.08;
+          if (liftPhase <= 0) {
+            liftPhase = 0;
+            liftAnimating = false;
+          }
+          renderExerciseScene();
+        }
+
+        if (particles.length > 0) {
+          particles = particles
+            .map((pt) => ({
+              ...pt,
+              x: pt.x + pt.vx,
+              y: pt.y + pt.vy,
+              vy: pt.vy + 0.12,
+              life: pt.life - 0.05
+            }))
+            .filter((pt) => pt.life > 0);
+          renderParticles();
+        }
+
+        requestAnimationFrame(frameLoop);
+      }
+
+      applyTheme(state.settings.theme);
+      renderUI();
+      renderExerciseScene();
+      requestAnimationFrame(frameLoop);
+    })();
+  </script>
+</body>
+</html>
